@@ -1,8 +1,14 @@
 <script setup>
-defineProps({
+import { computed } from 'vue';
+import { safeHtml } from '../noteContent.js';
+
+const props = defineProps({
   note: { type: Object, required: true },
 });
 const emit = defineEmits(['open', 'delete']);
+
+// Sanitised HTML for the preview (bold, lists, checklists).
+const html = computed(() => safeHtml(props.note.content));
 
 // Timestamps from the API are ISO 8601 UTC; show them relative ("5 min ago") in the user's locale.
 const rtf = new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' });
@@ -26,7 +32,7 @@ function timeAgo(iso) {
 <template>
   <article class="card" tabindex="0" @click="emit('open', note)" @keydown.enter="emit('open', note)">
     <h3 class="card-title">{{ note.title }}</h3>
-    <p v-if="note.content" class="card-body">{{ note.content }}</p>
+    <div v-if="note.content" class="card-body rich-content" v-html="html" />
     <footer class="card-footer">
       <time :datetime="note.updated_at" :title="new Date(note.updated_at).toLocaleString()">
         {{ timeAgo(note.updated_at) }}

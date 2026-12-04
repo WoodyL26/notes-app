@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { getDb, NOW_ISO } from '../db.js';
+import { toSafeHtml } from '../sanitize.js';
 
 const router = Router();
 
@@ -46,7 +47,7 @@ router.post('/', async (req, res, next) => {
     const result = await getDb().run(
       'INSERT INTO notes (title, content) VALUES (?, ?)',
       title.trim(),
-      content
+      toSafeHtml(content)
     );
     const note = await getDb().get('SELECT * FROM notes WHERE id = ?', result.lastID);
     res.status(201).json(note);
@@ -67,7 +68,7 @@ router.put('/:id', async (req, res, next) => {
          SET title = ?, content = ?, updated_at = ${NOW_ISO}
        WHERE id = ?`,
       title.trim(),
-      content,
+      toSafeHtml(content),
       req.params.id
     );
     if (result.changes === 0) return res.status(404).json({ error: 'Note not found.' });

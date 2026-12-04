@@ -3,6 +3,7 @@ import { ref, computed, onMounted } from 'vue';
 import NoteCard from './components/NoteCard.vue';
 import NoteEditor from './components/NoteEditor.vue';
 import ConfirmDialog from './components/ConfirmDialog.vue';
+import { toPlainText } from './noteContent.js';
 import { getNotes, createNote, updateNote, deleteNote } from './api.js';
 
 const notes = ref([]);
@@ -46,7 +47,7 @@ const filteredNotes = computed(() => {
   const q = query.value.trim().toLowerCase();
   if (!q) return notes.value;
   return notes.value.filter(
-    (n) => n.title.toLowerCase().includes(q) || n.content.toLowerCase().includes(q)
+    (n) => n.title.toLowerCase().includes(q) || toPlainText(n.content).toLowerCase().includes(q)
   );
 });
 
