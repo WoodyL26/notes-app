@@ -1,0 +1,73 @@
+:root {
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --text: #1f2933;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --primary: #2563eb;
+  --danger: #dc2626;
+  --radius: 10px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+.container { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+
+.page-header { display: flex; align-items: baseline; justify-content: space-between; }
+.page-header h1 { margin: 0 0 16px; }
+.count, .muted { color: var(--muted); }
+
+.note-form, .note-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.note-form { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+.note-form h2 { margin: 0 0 4px; font-size: 1.1rem; }
+.note-form label { font-size: 0.85rem; font-weight: 600; }
+
+input, textarea {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  width: 100%;
+}
+textarea { resize: vertical; }
+input:focus, textarea:focus { outline: 2px solid var(--primary); border-color: transparent; }
+
+button {
+  font: inherit;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #fff;
+  cursor: pointer;
+}
+button:disabled { opacity: 0.6; cursor: default; }
+button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+button.danger { color: var(--danger); border-color: #fca5a5; }
+
+.actions { display: flex; gap: 8px; }
+
+.error { color: var(--danger); margin: 0; }
+.error.banner { background: #fef2f2; border: 1px solid #fecaca; padding: 10px 12px; border-radius: 8px; margin-bottom: 16px; }
+
+/* Responsive grid: 1 column on phones, more as the screen gets wider. */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.note-card { display: flex; flex-direction: column; gap: 8px; }
+.note-card h3 { margin: 0; font-size: 1.05rem; overflow-wrap: anywhere; }
+.note-card .content { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; flex: 1; }
+.note-card footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.note-card small { color: var(--muted); }
